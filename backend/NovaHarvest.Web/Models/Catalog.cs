@@ -102,4 +102,18 @@ public static class Catalog
             PricePerKg = 6.00m
         }
     ];
+
+    /// <summary>Busca un excedente del catálogo por su identificador.</summary>
+    /// <param name="id">El identificador del excedente.</param>
+    /// <returns>El excedente encontrado o <c>null</c> si no existe.</returns>
+    public static Surplus? FindById(int id) => Surpluses.FirstOrDefault(s => s.Id == id);
+
+    /// <summary>Calcula el valor total de los excedentes del catálogo.</summary>
+    /// <returns>El valor total de los excedentes.</returns>
+    public static decimal TotalValue() => Surpluses.Sum(s => s.TotalValue);
+
+    /// <summary>Cuenta los excedentes que tienen un estado determinado.</summary>
+    /// <param name="status">El estado que se quiere contar.</param>
+    /// <returns>El número de excedentes con ese estado.</returns>
+    public static int CountByStatus(string status) => Surpluses.Count(s => s.Status == status);
 }

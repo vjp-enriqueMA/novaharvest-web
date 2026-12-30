@@ -131,4 +131,21 @@ public static class Catalog
             .Where(s => string.IsNullOrEmpty(village) || s.Village == village)
             .Where(s => !excludeOutOfStock || s.Status != "Agotado")
             .ToList();
+
+    /// <summary>Busca el excedente más urgente entre los que tienen kilos.</summary>
+    /// <returns>El excedente más urgente o <c>null</c> si no hay ninguno con kilos.</returns>
+    public static Surplus? FindMostUrgent()
+    {
+        Surplus? mostUrgent = null;
+
+        foreach (var surplus in Surpluses)
+        {
+            if (surplus.RemainingKg > 0 && (mostUrgent is null || surplus.DaysToConsume < mostUrgent.DaysToConsume))
+            {
+                mostUrgent = surplus;
+            }
+        }
+
+        return mostUrgent;
+    }
 }

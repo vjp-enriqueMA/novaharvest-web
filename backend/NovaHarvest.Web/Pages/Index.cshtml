@@ -1,4 +1,6 @@
 @page
+@model IndexModel
+
 @{
     ViewData["Title"] = "Inicio";
 }
@@ -9,3 +11,22 @@
 <p>El proyecto busca conectar a quienes disponen de excedentes con quienes pueden aprovecharlos.</p>
 <p>Así contribuimos a un aprovechamiento más responsable de los alimentos.</p>
 <p>Hoy es @DateTime.Now.ToString("D")</p>
+
+<h2>Resumen del catálogo</h2>
+<p>Total de excedentes: @Model.SurplusCount</p>
+<p>Disponibles: @Model.AvailableCount</p>
+<p>¡Últimos kilos!: @Model.LowStockCount</p>
+<p>Agotados: @Model.OutOfStockCount</p>
+<p>Valor total del catálogo: @Model.TotalValue.ToString("C")</p>
+
+<h2>Excedente más urgente</h2>
+
+@if (Model.MostUrgent is not null)
+{
+    <p><a asp-page="/Surplus" asp-route-id="@Model.MostUrgent.Id">@Model.MostUrgent.Product de @Model.MostUrgent.Village</a></p>
+    <p>Días para consumirlo: @Model.MostUrgent.DaysToConsume</p>
+}
+else
+{
+    <p>No hay excedentes con kilos disponibles.</p>
+}

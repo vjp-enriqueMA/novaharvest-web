@@ -148,4 +148,37 @@ public static class Catalog
 
         return mostUrgent;
     }
+
+    /// <summary>Añade un excedente al catálogo.</summary>
+    /// <param name="product">Nombre del producto.</param>
+    /// <param name="category">Categoría.</param>
+    /// <param name="producer">Productor.</param>
+    /// <param name="village">Pueblo.</param>
+    /// <param name="harvestDate">Fecha de cosecha.</param>
+    /// <param name="availableKg">Kilos disponibles.</param>
+    /// <param name="pricePerKg">Precio por kilo.</param>
+    /// <param name="note">Nota del productor.</param>
+    /// <returns>El excedente añadido.</returns>
+    public static Surplus Add(string product, string category, string producer, string village, DateTime harvestDate, int availableKg, decimal pricePerKg, string? note)
+    {
+        int id = Surpluses.Count == 0 ? 1 : Surpluses.Max(s => s.Id) + 1;
+
+        Surplus surplus = new()
+        {
+            Id = id,
+            Product = product,
+            Category = category,
+            Producer = producer,
+            Village = village,
+            HarvestDate = harvestDate,
+            AvailableKg = availableKg,
+            ReservedKg = 0,
+            PricePerKg = pricePerKg,
+            Note = note
+        };
+
+        Surpluses.Add(surplus);
+
+        return surplus;
+    }
 }

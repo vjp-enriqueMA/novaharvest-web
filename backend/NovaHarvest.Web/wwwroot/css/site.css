@@ -12,3 +12,13 @@ h1 {
     color: #bc4c00;
     font-weight: bold;
 }
+
+.low-stock {
+    color: #0969da;
+    font-weight: bold;
+}
+
+.out-of-stock {
+    color: #8250df;
+    font-weight: bold;
+}
